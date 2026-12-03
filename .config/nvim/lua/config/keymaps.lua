@@ -19,23 +19,12 @@ vim.keymap.set("n", "<leader>cp", function()
     return
   end
 
-  -- find LSP root for the current buffer
-  local root
-  for _, client in pairs(vim.lsp.get_active_clients({ bufnr = 0 })) do
-    local dir = client.config.root_dir
-    if dir and file:sub(1, #dir) == dir then
-      root = dir
-      break
-    end
-  end
-
-  if not root then
-    vim.notify("No LSP root found for this file", vim.log.levels.WARN)
+  local rel = vim.fs.relpath(LazyVim.root(), file)
+  if not rel then
+    vim.notify("File is outside the project root", vim.log.levels.WARN)
     return
   end
 
-  -- path relative to LSP root
-  local rel = file:gsub("^" .. vim.pesc(root) .. "/", "")
   vim.fn.setreg("+", rel)
   vim.notify("Copied: " .. rel)
-end, { desc = "Copy path relative to LSP root" })
+end, { desc = "Copy path relative to project root" })
