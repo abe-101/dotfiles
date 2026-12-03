@@ -6,7 +6,8 @@ vim.opt.clipboard = ""
 -- https://www.reddit.com/r/neovim/comments/1arkhtx/comment/kqqz5g4/
 vim.g.autoformat = false
 -- Set to "basedpyright" to use basedpyright instead of pyright.
-vim.g.lazyvim_python_lsp = "basedpyright"
+-- vim.g.lazyvim_python_lsp = "basedpyright"
+vim.g.lazyvim_python_lsp = "ty"
 
 -- Disable legacy Python 3 provider. The built-in ftplugin/python.vim calls
 -- has('python3') which triggers detect_by_module('neovim') — a ~6s scan in
