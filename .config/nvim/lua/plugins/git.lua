@@ -28,12 +28,33 @@ local function open_pr_for_line()
 	vim.system({ "gh", "pr", "view", number, "--web" }, { cwd = dir })
 end
 
+-- Diffs against the merge-base with the default branch, so only this branch's changes show.
+local function diff_against_default_branch()
+	local dir = vim.fn.expand("%:p:h")
+	local head = vim.system({ "git", "symbolic-ref", "--short", "refs/remotes/origin/HEAD" }, { cwd = dir, text = true })
+		:wait()
+	local default = vim.trim(head.stdout or "")
+	if default == "" then
+		vim.notify("No origin/HEAD; run `git remote set-head origin --auto`", vim.log.levels.WARN)
+		return
+	end
+
+	local base = vim.system({ "git", "merge-base", "HEAD", default }, { cwd = dir, text = true }):wait()
+	local sha = vim.trim(base.stdout or "")
+	if sha == "" then
+		vim.notify("No merge-base with " .. default, vim.log.levels.WARN)
+		return
+	end
+
+	require("gitsigns").diffthis(sha)
+end
+
 return {
 	{
 		"lewis6991/gitsigns.nvim",
 		keys = {
-			{ "<leader>gsd", "<cmd>Gitsigns diffthis master<cr>" },
 			{ "<leader>ghP", open_pr_for_line, desc = "Open PR that introduced line" },
+			{ "<leader>ghm", diff_against_default_branch, desc = "Diff This vs default branch" },
 		},
 		opts = {
 			current_line_blame = true,
