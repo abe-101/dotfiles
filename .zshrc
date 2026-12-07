@@ -75,12 +75,15 @@ ENABLE_CORRECTION="true"
 # https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/python#virtual-environments
 PYTHON_AUTO_VRUN=true
 
+zstyle ':omz:plugins:nvm' lazy yes
+zstyle ':omz:plugins:alias-finder' autoload yes
+
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git dnf gh npm pip pre-commit python zsh-vi-mode)
+plugins=(git gh npm pip pre-commit python nvm alias-finder z zsh-vi-mode)
 
 source $ZSH/oh-my-zsh.sh
 
